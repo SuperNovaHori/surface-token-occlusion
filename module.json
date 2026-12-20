@@ -1,0 +1,48 @@
+{
+  "id": "surface-token-occlusion",
+  "title": "Surface Token Occlusion",
+  "description": "Extends Foundry VTT v14 Define Surface Region behaviors to hide or fade Tokens positioned above an elevated surface whenever that surface is occluded or hovered, and optionally hide and block interaction with Tokens below it.",
+  "version": "1.0.0",
+  "compatibility": {
+    "minimum": "14",
+    "verified": "14.370"
+  },
+  "authors": [
+    {
+      "name": "Nova527",
+      "email": "nova527arc@gmail.com",
+      "url": "https://github.com/SuperNovaHori"
+    }
+  ],
+  "esmodules": [
+    "scripts/main.js"
+  ],
+  "languages": [
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "lang/en.json"
+    },
+    {
+      "lang": "pt-BR",
+      "name": "Português (Brasil)",
+      "path": "lang/pt-BR.json"
+    }
+  ],
+  "relationships": {
+    "recommends": [
+      {
+        "id": "lib-wrapper",
+        "type": "module",
+        "compatibility": {}
+      }
+    ]
+  },
+  "url": "https://github.com/SuperNovaHori/surface-token-occlusion",
+  "manifest": "https://github.com/SuperNovaHori/surface-token-occlusion/releases/latest/download/module.json",
+  "download": "https://github.com/SuperNovaHori/surface-token-occlusion/releases/download/v1.0.0/module.zip",
+  "readme": "https://github.com/SuperNovaHori/surface-token-occlusion/blob/main/README.md",
+  "bugs": "https://github.com/SuperNovaHori/surface-token-occlusion/issues",
+  "license": "https://github.com/SuperNovaHori/surface-token-occlusion/blob/main/LICENSE",
+  "changelog": "https://github.com/SuperNovaHori/surface-token-occlusion/releases"
+}

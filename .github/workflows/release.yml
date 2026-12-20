@@ -1,0 +1,43 @@
+name: Release Foundry Module
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Update module.json version and download URL
+        env:
+          TAG_NAME: ${{ github.event.release.tag_name }}
+          REPO: ${{ github.repository }}
+        run: |
+          node -e '
+            const fs = require("fs");
+            const tag = process.env.TAG_NAME;
+            const version = tag.replace(/^v/, "");
+            const repo = process.env.REPO;
+            const manifest = JSON.parse(fs.readFileSync("module.json", "utf8"));
+            manifest.version = version;
+            manifest.url = `https://github.com/${repo}`;
+            manifest.manifest = `https://github.com/${repo}/releases/latest/download/module.json`;
+            manifest.download = `https://github.com/${repo}/releases/download/${tag}/module.zip`;
+            fs.writeFileSync("module.json", JSON.stringify(manifest, null, 2) + "\n");
+          '
+
+      - name: Package module.zip
+        run: zip -r module.zip module.json scripts lang LICENSE README.md
+
+      - name: Upload release assets
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG_NAME: ${{ github.event.release.tag_name }}
+        run: gh release upload "$TAG_NAME" module.json module.zip --clobber

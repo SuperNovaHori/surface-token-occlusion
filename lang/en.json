@@ -1,0 +1,22 @@
+{
+  "SURFACE_TOKEN_OCCLUSION": {
+    "FIELDS": {
+      "occludeTokensAbove": {
+        "label": "Occlude Tokens Above",
+        "hint": "Hide or fade tokens positioned on or above this surface whenever the surface is occluded for the client. Requires Occlusion to be enabled."
+      },
+      "occludedTokenAlpha": {
+        "label": "Occluded Token Alpha",
+        "hint": "Opacity applied to tokens above this surface while it is occluded (0 hides them completely)."
+      },
+      "triggerOnHover": {
+        "label": "Trigger on Hover",
+        "hint": "Also occlude tokens above this surface when hovering the mouse over the Region from a lower elevation."
+      },
+      "occludeTokensBelow": {
+        "label": "Hide & Block Tokens Below",
+        "hint": "Hide and disable interaction (hover, borders, tooltips, and selection) for tokens strictly below this surface inside the Region whenever viewing a Level at or above this surface."
+      }
+    }
+  }
+}
