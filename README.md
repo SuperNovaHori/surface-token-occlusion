@@ -15,6 +15,8 @@ Foundry VTT v14's **Define Surface** Region Behavior natively occludes surface t
 
 Adds four settings directly below **Cull Tokens** in any **Define Surface** Region Behavior sheet:
 
+![Surface Token Occlusion options in Define Surface](assets/define-surface-config.jpg)
+
 - **Occlude Tokens Above:** Hides or fades Tokens positioned on or above the surface whenever that surface is occluded for the client (requires native **Occlusion** to be enabled on the Define Surface behavior).
 - **Occluded Token Alpha (`0.0` – `1.0`):** Controls the opacity applied to occluded Tokens above the surface. At `0`, Tokens are completely hidden and non-interactable; between `0` and `1`, Tokens smoothly fade to the chosen opacity.
 - **Trigger on Hover:** Also applies the occlusion effect to Tokens above the surface when hovering the mouse over the Region from a lower elevation.
